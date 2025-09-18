@@ -31,7 +31,8 @@ class Config:
     # File paths
     DATA_DIR = 'data'
     CSV_FILES = {
-        'customers': f'{DATA_DIR}/customers.csv',
+        'customers_original': f'{DATA_DIR}/customers.csv',
+        'customers': f'{DATA_DIR}/customers_clean.csv',
         'usage': f'{DATA_DIR}/usage.csv',
         'billing': f'{DATA_DIR}/billing.csv',
         'support_tickets': f'{DATA_DIR}/support_tickets.csv'
