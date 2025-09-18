@@ -26,6 +26,11 @@ def run_test():
     print("🧪 Running setup tests...")
     return subprocess.call([sys.executable, "utils/test_setup.py"])
 
+def clean_data():
+    """Cleaning data in database"""
+    print("Cleaning data...")
+    return subprocess.call([sys.executable, "clean_data.py"])
+
 def run_load():
     """Load data into database"""
     print("📥 Loading data...")
@@ -48,6 +53,7 @@ def run_all():
     
     steps = [
         ("Testing setup", run_test),
+        ("Cleaning data", clean_data),
         ("Loading data", run_load),
         ("Running analysis", run_analyze),
         ("Exporting dashboards", run_export)
@@ -83,6 +89,7 @@ def main():
     commands = {
         'setup': run_setup,
         'test': run_test,
+        'clean': clean_data,
         'load': run_load,
         'analyze': run_analyze,
         'export': run_export,
