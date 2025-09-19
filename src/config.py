@@ -31,11 +31,15 @@ class Config:
     # File paths
     DATA_DIR = 'data'
     CSV_FILES = {
-        'customers_original': f'{DATA_DIR}/customers.csv',
         'customers': f'{DATA_DIR}/customers_clean.csv',
         'usage': f'{DATA_DIR}/usage.csv',
-        'billing': f'{DATA_DIR}/billing.csv',
+        'billing': f'{DATA_DIR}/billing_clean.csv',
         'support_tickets': f'{DATA_DIR}/support_tickets.csv'
+    }
+
+    ORIGINAL_CSV_FILES = {
+        'customers_original': f'{DATA_DIR}/customers.csv',
+        'billing_original': f'{DATA_DIR}/billing.csv',
     }
     
     SCHEMA_FILE = f'{DATA_DIR}/telecom_schema_and_views.sql'
