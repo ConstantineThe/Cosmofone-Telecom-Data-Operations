@@ -45,7 +45,6 @@ def run_export():
     """Export dashboard data"""
     print("📊 Exporting dashboards...")
     return subprocess.call([sys.executable, "export_dashboards.py"])
-
 def run_all():
     """Run complete pipeline"""
     print("🎯 Running complete Cosmofone pipeline...")
