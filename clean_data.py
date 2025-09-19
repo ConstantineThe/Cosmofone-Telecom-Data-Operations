@@ -18,9 +18,16 @@ def clean_customers_csv():
 
     print(f"Original rows: {len(df)}")
 
+    # Drop duplicates
     df = df.drop_duplicates(subset=["customer_id"], keep="first")
 
     print(f"Rows after removing duplicates: {len(df)}")
+
+    # Normailze region
+    df['region'] = df['region'].str.strip().str.capitalize()
+
+    # Normalize plan type
+    df['plan_type'] = df['plan_type'].str.strip().str.capitalize()
 
     df.to_csv(output_file, index=False)
     print(f"Cleaned file saved as {output_file}")
