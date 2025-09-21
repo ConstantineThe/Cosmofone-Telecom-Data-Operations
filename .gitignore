@@ -14,6 +14,7 @@ __pycache__/
 venv/
 env/
 .venv/
+.env
 
 # IDE and editors
 .vscode/
@@ -35,6 +36,8 @@ exports/
 dashboard_exports/
 *.html
 *.pdf
+data/customers_clean.csv
+data/billing_clean.csv
 
 # Example/mockup files (not part of core functionality)
 Dashboard_Mockup_Example.png

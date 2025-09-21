@@ -24,18 +24,39 @@ def test_directory_structure():
             print(f"❌ {directory}/ directory missing")
 
 def test_csv_files():
-    """Test that all CSV files exist and are readable"""
+    """Test that required CSV files exist and are readable.
+    - Raw source CSVs are required.
+    - Cleaned CSVs (e.g., *_clean.csv) are optional until cleaning/export steps run.
+    """
     print("\n🧪 Testing CSV files...")
-    
+
+    # 1) Always require original/raw CSVs to exist
+    if hasattr(Config, 'ORIGINAL_CSV_FILES') and isinstance(Config.ORIGINAL_CSV_FILES, dict):
+        for table_name, filename in Config.ORIGINAL_CSV_FILES.items():
+            if os.path.exists(filename):
+                try:
+                    df = pd.read_csv(filename)
+                    print(f"✅ {filename}: {len(df)} rows, {len(df.columns)} columns (raw)")
+                except Exception as e:
+                    print(f"❌ {filename}: Error reading raw file - {e}")
+            else:
+                print(f"❌ {filename}: Raw file not found")
+
+    # 2) For configured working CSVs, only require non-clean files; treat *_clean.csv as optional
     for table_name, filename in Config.CSV_FILES.items():
+        is_clean = filename.endswith('_clean.csv')
         if os.path.exists(filename):
             try:
                 df = pd.read_csv(filename)
-                print(f"✅ {filename}: {len(df)} rows, {len(df.columns)} columns")
+                status = "clean" if is_clean else "required"
+                print(f"✅ {filename}: {len(df)} rows, {len(df.columns)} columns ({status})")
             except Exception as e:
                 print(f"❌ {filename}: Error reading - {e}")
         else:
-            print(f"❌ {filename}: File not found")
+            if is_clean:
+                print(f"ℹ️  {filename}: Clean file not found yet (this is expected before running clean_data.py)")
+            else:
+                print(f"❌ {filename}: File not found")
 
 def test_sql_schema():
     """Test that SQL schema file exists"""
