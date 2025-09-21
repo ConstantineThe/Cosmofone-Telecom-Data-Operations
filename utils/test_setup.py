@@ -145,9 +145,9 @@ def main():
     print("✅ Setup verification complete!")
     print("\nIf all tests passed, you're ready to:")
     print("1. Set up PostgreSQL database")
-    print("2. Run: python load_data.py")
-    print("3. Run: python run_analysis.py")
-    print("4. Run: python export_dashboards.py")
+    print("2. Load data: python cosmofone.py load")
+    print("3. Run analysis: python cosmofone.py analyze")
+    print("4. Export dashboards: python cosmofone.py export")
 
 if __name__ == "__main__":
     main()

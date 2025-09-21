@@ -20,13 +20,48 @@ class Config:
     DB_PORT = os.getenv('DB_PORT', '5432')
     DB_NAME = os.getenv('DB_NAME', 'cosmofone_db')
     DB_USER = os.getenv('DB_USER', 'cosmofone_user')
-    DB_PASSWORD = os.getenv('DB_PASSWORD', 'your_password')
+    DB_PASSWORD = os.getenv('DB_PASSWORD')  # No default - must be set explicitly
+
+    @classmethod
+    def validate_config(cls):
+        """Validate that required configuration is present"""
+        missing = []
+        if not cls.DB_PASSWORD:
+            missing.append('DB_PASSWORD')
+        if not cls.DB_USER:
+            missing.append('DB_USER')
+        if not cls.DB_NAME:
+            missing.append('DB_NAME')
+
+        if missing:
+            raise ValueError(f"Missing required environment variables: {', '.join(missing)}")
+
+        return True
     
     @classmethod
     def get_db_url(cls):
         """Generate database URL with proper encoding"""
         password = quote_plus(cls.DB_PASSWORD)
-        return f"postgresql://{cls.DB_USER}:{password}@{cls.DB_HOST}:{cls.DB_PORT}/{cls.DB_NAME}"
+        return f"postgresql+psycopg2://{cls.DB_USER}:{password}@{cls.DB_HOST}:{cls.DB_PORT}/{cls.DB_NAME}"
+
+    @classmethod
+    def get_db_info(cls, mask_password=True):
+        """Return dict with effective DB connection info (password masked by default)."""
+        pwd = cls.DB_PASSWORD
+        if mask_password and pwd is not None:
+            if len(pwd) <= 2:
+                masked = '*' * len(pwd)
+            else:
+                masked = pwd[:1] + '*' * max(2, len(pwd) - 2) + pwd[-1:]
+        else:
+            masked = pwd
+        return {
+            'host': cls.DB_HOST,
+            'port': cls.DB_PORT,
+            'database': cls.DB_NAME,
+            'user': cls.DB_USER,
+            'password': masked,
+        }
     
     # File paths
     DATA_DIR = 'data'
@@ -51,3 +86,8 @@ class Config:
     MEDIUM_USAGE_THRESHOLD = 10  # GB
     HIGH_RISK_TICKETS = 2
     HIGH_RISK_UNPAID_BILLS = 1
+
+    # Logging settings
+    LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')
+    LOG_FILE = os.getenv('LOG_FILE', 'logs/cosmofone.log')
+    CONSOLE_ONLY = os.getenv('CONSOLE_ONLY', 'false').lower() == 'true'

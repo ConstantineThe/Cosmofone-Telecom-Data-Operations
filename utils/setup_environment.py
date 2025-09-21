@@ -114,7 +114,7 @@ def main():
     print("2. Run the SQL commands in utils/setup_database.sql")
     print("3. Update .env file with your PostgreSQL credentials")
     print("4. Test setup: python utils/test_setup.py")
-    print("5. Load data: python load_data.py")
+    print("5. Load data: python cosmofone.py load")
     
     return True
 
