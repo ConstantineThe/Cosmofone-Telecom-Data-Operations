@@ -17,7 +17,7 @@ class CosmofoneLogger:
         'check': '✅', 
         'error': '❌',
         'warning': '⚠️',
-        'info': 'ℹ️',
+        'info': '❕️',
         'clean': '🧹',
         'load': '📥',
         'analyze': '🔍',

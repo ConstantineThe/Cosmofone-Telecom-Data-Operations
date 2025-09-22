@@ -45,9 +45,9 @@ python quick_start.py  # runs: clean -> load -> analyze
 - SQL schema & views: `data/telecom_schema_and_views.sql`
 
 Key views created by the schema:
-- `customer_summary` – combines customer, usage, and billing metrics
-- `monthly_kpis` – monthly revenue and activity trends
-- `churn_risk_indicators` – flags based on tickets and unpaid bills
+- `customer_summary:` combines customer, usage, and billing metrics
+- `monthly_kpis:` monthly revenue and activity trends
+- `churn_risk_indicators:` flags based on tickets and unpaid bills
 
 ## 📁 Project Structure
 ```
