@@ -38,6 +38,9 @@ dashboard_exports/
 *.pdf
 data/customers_clean.csv
 data/billing_clean.csv
+data/support_tickets_clean.csv
+data/usage_clean.csv
+data/churn_risk_indicator.sql
 
 # Example/mockup files (not part of core functionality)
 Dashboard_Mockup_Example.png
