@@ -32,14 +32,16 @@ class Config:
     DATA_DIR = 'data'
     CSV_FILES = {
         'customers': f'{DATA_DIR}/customers_clean.csv',
-        'usage': f'{DATA_DIR}/usage.csv',
+        'usage': f'{DATA_DIR}/usage_clean.csv',
         'billing': f'{DATA_DIR}/billing_clean.csv',
-        'support_tickets': f'{DATA_DIR}/support_tickets.csv'
+        'support_tickets': f'{DATA_DIR}/support_tickets_clean.csv'
     }
 
     ORIGINAL_CSV_FILES = {
         'customers_original': f'{DATA_DIR}/customers.csv',
         'billing_original': f'{DATA_DIR}/billing.csv',
+        'usage_original': f'{DATA_DIR}/usage.csv',
+        'support_tickets_original': f'{DATA_DIR}/support_tickets.csv',
     }
     
     SCHEMA_FILE = f'{DATA_DIR}/telecom_schema_and_views.sql'
