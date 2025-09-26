@@ -36,22 +36,58 @@ CREATE TABLE support_tickets (
 
 -- View: Customer Summary
 CREATE OR REPLACE VIEW customer_summary AS
+WITH
+  usage_stats AS (
+    SELECT
+      customer_id,
+      AVG(call_minutes) AS avg_call_minutes,
+      AVG(data_usage_gb) AS avg_data_usage_gb
+    FROM
+      usage
+    GROUP BY
+      customer_id
+  ),
+  billing_stats AS (
+    SELECT
+      customer_id,
+      COUNT(*) AS bills_count,
+      SUM(amount) AS total_billed,
+      SUM(
+        CASE
+          WHEN LOWER(payment_status) = 'unpaid' THEN 1
+          ELSE 0
+        END
+      ) AS unpaid_bills
+    FROM
+      billing
+    GROUP BY
+      customer_id
+  ),
+  ticket_stats AS (
+    SELECT
+      customer_id,
+      COUNT(*) AS support_tickets
+    FROM
+      support_tickets
+    GROUP BY
+      customer_id
+  )
 SELECT
-    c.customer_id,
-    c.name,
-    c.region,
-    c.plan_type,
-    AVG(u.call_minutes) AS avg_call_minutes,
-    AVG(u.data_usage_gb) AS avg_data_usage_gb,
-    COUNT(b.invoice_date) AS bills_count,
-    SUM(b.amount) AS total_billed,
-    SUM(CASE WHEN LOWER(b.payment_status) = 'unpaid' THEN 1 ELSE 0 END) AS unpaid_bills,
-    COUNT(s.ticket_date) AS support_tickets
-FROM customers c
-LEFT JOIN usage u ON c.customer_id = u.customer_id
-LEFT JOIN billing b ON c.customer_id = b.customer_id
-LEFT JOIN support_tickets s ON c.customer_id = s.customer_id
-GROUP BY c.customer_id, c.name, c.region, c.plan_type;
+  c.customer_id,
+  c.name,
+  c.region,
+  c.plan_type,
+  u.avg_call_minutes,
+  u.avg_data_usage_gb,
+  b.bills_count,
+  b.total_billed,
+  b.unpaid_bills,
+  s.support_tickets
+FROM
+  customers c
+  LEFT JOIN usage_stats u ON c.customer_id = u.customer_id
+  LEFT JOIN billing_stats b ON c.customer_id = b.customer_id
+  LEFT JOIN ticket_stats s ON c.customer_id = s.customer_id;
 
 -- View: Monthly KPIs
 CREATE OR REPLACE VIEW monthly_kpis AS
@@ -68,14 +104,38 @@ ORDER BY month;
 -- View: Churn Risk Indicators
 CREATE OR REPLACE VIEW churn_risk_indicators AS
 SELECT
-    c.customer_id,
-    c.name,
-    c.region,
-    COUNT(s.ticket_date) AS recent_tickets,
-    SUM(CASE WHEN LOWER(b.payment_status) = 'unpaid' THEN 1 ELSE 0 END) AS unpaid_bills
-FROM customers c
-LEFT JOIN support_tickets s ON c.customer_id = s.customer_id
-LEFT JOIN billing b ON c.customer_id = b.customer_id
-WHERE s.ticket_date > CURRENT_DATE - INTERVAL '90 days'
-GROUP BY c.customer_id, c.name, c.region
-HAVING COUNT(s.ticket_date) > 2 OR SUM(CASE WHEN LOWER(b.payment_status) = 'unpaid' THEN 1 ELSE 0 END) > 1;
+  c.customer_id,
+  c.name,
+  c.region,
+  COALESCE(t.recent_tickets, 0) AS recent_tickets,
+  COALESCE(b.unpaid_bills, 0) AS unpaid_bills
+FROM
+  customers c
+  LEFT JOIN (
+    SELECT
+      customer_id,
+      COUNT(*) AS recent_tickets
+    FROM
+      support_tickets
+    WHERE
+      ticket_date > CURRENT_DATE - INTERVAL '180 days'
+    GROUP BY
+      customer_id
+  ) t ON c.customer_id = t.customer_id
+  LEFT JOIN (
+    SELECT
+      customer_id,
+      SUM(
+        CASE
+          WHEN LOWER(payment_status) = 'unpaid' THEN 1
+          ELSE 0
+        END
+      ) AS unpaid_bills
+    FROM
+      billing
+    GROUP BY
+      customer_id
+  ) b ON c.customer_id = b.customer_id
+WHERE
+  COALESCE(t.recent_tickets, 0) > 2
+  OR COALESCE(b.unpaid_bills, 0) > 1;
