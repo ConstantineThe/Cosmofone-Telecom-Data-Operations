@@ -1,0 +1,53 @@
+# Database credentials (CRITICAL - never commit these!)
+*.env
+.env.local
+.env.production
+secrets.ini
+config.ini
+
+# Python specific
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+env/
+.venv/
+.env
+
+# IDE and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter
+*.ipynb_checkpoints
+*.ipynb
+
+# Logs and temporary files
+*.log
+logs/
+backups/
+
+# Generated exports and reports
+exports/
+dashboard_exports/
+*.html
+*.pdf
+data/customers_clean.csv
+data/billing_clean.csv
+data/support_tickets_clean.csv
+data/usage_clean.csv
+data/churn_risk_indicator.sql
+
+# Example/mockup files (not part of core functionality)
+Dashboard_Mockup_Example.png
+*.mockup
+
+# Database and system files
+*.dbeaver
+*.project
+.DS_Store
+Thumbs.db

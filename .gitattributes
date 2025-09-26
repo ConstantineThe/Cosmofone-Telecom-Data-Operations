@@ -1,0 +1,30 @@
+# Normalize line endings and avoid Git CRLF/LF warnings
+# Text files: store with LF in repository
+* text=auto eol=lf
+
+# Python and data files should use LF in working tree as well
+*.py text eol=lf
+*.pyw text eol=lf
+*.ipynb text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.sql text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+
+# Windows scripts keep CRLF so they run properly on Windows
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Treat images and binaries as binary (no EOL conversion)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary
+*.exe binary
