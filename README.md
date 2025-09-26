@@ -30,10 +30,17 @@ python utils/setup_environment.py
 ```
 
 2. **Database Setup**
-Run the SQL commands in `utils/setup_database.sql` in your PostgreSQL client
+Run the SQL commands in `data/telecom_schema_and_views.sql` in your PostgreSQL client to create tables and views.
 
-3. **Update Configuration**
-Edit `.env` file with your database credentials
+3. **Update Configuration (.env)**
+Create a `.env` file in the project root with your PostgreSQL credentials (used by src/config.py):
+```
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=cosmofone_db
+DB_USER=cosmofone_user
+DB_PASSWORD=your_password
+```
 
 4. **Test Setup**
 ```bash
@@ -80,14 +87,34 @@ Identifies customers with high support ticket frequency and missed payments.
 ## 🛠 Dashboard Tools
 
 ### Recommended: Tableau Public
-1. Import CSV files from `dashboard_exports/`
+1. Import CSV files from `exports/`
 2. Create data connections
 3. Build visualizations using provided data structure
 
 ### Alternative: Metabase
-1. Connect directly to PostgreSQL
-2. Use SQL views for quick dashboard creation
-3. Set up automated refresh schedules
+Follow these steps to connect Metabase to your PostgreSQL database and use the provided views:
+
+1. Launch Metabase and go to Admin Settings → Databases → Add database.
+2. Choose PostgreSQL and enter the credentials from your .env:
+   - Host: DB_HOST (e.g., localhost)
+   - Port: DB_PORT (default 5432)
+   - Database name: DB_NAME (e.g., cosmofone_db)
+   - Username: DB_USER
+   - Password: DB_PASSWORD
+3. Save, then click Sync database schema now to detect tables and views.
+4. Navigate to the new database in Metabase and verify the following appear under Views:
+   - customer_summary
+   - monthly_kpis
+   - churn_risk_indicators
+5. Create questions and dashboards using these views. Example starter questions:
+   - Monthly revenue trend → from monthly_kpis: sum(total_revenue) by month
+   - Churn risk list → from churn_risk_indicators: filter high-risk flags
+   - ARPU by region → from customer_summary: avg(arpu) by region
+6. (Optional) Set up dashboard auto-refresh under Dashboard → ••• → Auto-refresh.
+
+Troubleshooting Metabase connection:
+- Ensure PostgreSQL is reachable from the Metabase host (network/firewall).
+- Confirm the user has SELECT on tables and views (GRANT USAGE ON SCHEMA public; GRANT SELECT ON ALL TABLES IN SCHEMA public TO cosmofone_user;).
 
 ### Alternative: Apache Superset
 1. Add PostgreSQL as data source
@@ -144,8 +171,6 @@ Identifies customers with high support ticket frequency and missed payments.
 - Verify date formats are consistent
 - Ensure no duplicate primary keys
 
-## 📞 Support
-For questions about this project, check the analysis outputs or review the SQL views for data validation.
-
----
-*Built for Cosmofone's data operations team* 📡
+## 🤝 Contributors
+- cktistak
+- medvall
