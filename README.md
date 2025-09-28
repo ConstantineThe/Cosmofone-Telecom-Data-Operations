@@ -163,24 +163,11 @@ psql -d cosmofone_db -c "SELECT * FROM (queries/cri.sql)"
 │   ├── mau.sql            # Monthly Active Users
 │   ├── mrt.sql            # Monthly Revenue Trend
 │   ├── ncpy.sql           # New Customers Per Year
-│   ├── soc.sql            # Segment of Customers
+│   ├── soc.sql            # Segmentation of Customers
 │   ├── strt.sql           # Support Response Time
 │   ├── strtpt.sql         # Support Response Time by Plan Type
 │   └── upp.sql            # User Plan Performance
 ├── src/                   # Core business logic
-├── tests/                 # Test suite
-│   ├── unit/              # Unit tests
-│   │   ├── test_config.py
-│   │   ├── test_analytics.py
-│   │   ├── test_database.py
-│   │   └── test_exporters.py
-│   ├── integration/       # Integration tests
-│   │   ├── test_data_pipeline.py
-│   │   └── test_database_operations.py
-│   ├── config/            # Test configuration
-│   │   └── test_config.py
-│   └── utils/             # Test utilities
-│       └── test_data.py
 ├── utils/                 # Setup and testing utilities
 │   ├── config.py          # Configuration settings
 │   ├── database.py        # Database operations
@@ -218,12 +205,6 @@ psql -d cosmofone_db -c "SELECT * FROM (queries/cri.sql)"
 - Check CSV file formats
 - Verify date formats are consistent
 - Ensure no duplicate primary keys
-
-### Testing Issues
-- Ensure all test dependencies are installed: `pip install -r requirements.txt`
-- Check that test database is properly configured in test configurations
-- Run tests with verbose output for detailed error information: `pytest -v`
-- Generate coverage report: `pytest --cov=src --cov-report=html`
 
 ## 🤝 Contributors
 - cktistak
