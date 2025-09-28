@@ -81,8 +81,22 @@ Identifies customers with high support ticket frequency and missed payments.
 - Support ticket performance
 
 ### Plan Performance
-- Usage and billing by plan type
+- Usage and billing by plan type (upp.sql)
 - Regional performance comparison
+
+## 📊 SQL Queries
+
+The `queries/` directory contains specialized SQL queries for specific business metrics:
+
+- **cri.sql**: Customer Risk Indicators - Identifies customers at risk of churning
+- **cric.sql**: Customer Risk Indicators Count - Aggregates customers by risk level
+- **mau.sql**: Monthly Active Users - Tracks active customers by month
+- **mrt.sql**: Monthly Revenue Trend - Analyzes revenue changes over time
+- **ncpy.sql**: New Customers Per Year - Tracks customer acquisition
+- **soc.sql**: Segmentation of Customers - Categorizes users by usage patterns
+- **strt.sql**: Support Response Time - Measures support efficiency
+- **strtpt.sql**: Support Response Time by Plan Type - Compares support across plans
+- **upp.sql**: User Plan Performance - Analyzes plan effectiveness
 
 ## 🛠 Dashboard Tools
 
@@ -118,8 +132,18 @@ Troubleshooting Metabase connection:
 
 ### Alternative: Apache Superset
 1. Add PostgreSQL as data source
-2. Create charts using SQL Lab
-3. Build comprehensive dashboards
+2. Create charts using SQL Lab with queries from `queries/` directory
+3. Build comprehensive dashboards using both views and custom queries
+
+### Using SQL Queries Directly
+You can also run the SQL queries directly:
+```bash
+# Run a specific query
+psql -d cosmofone_db -f queries/cri.sql
+
+# Or execute query directly
+psql -d cosmofone_db -c "SELECT * FROM (queries/cri.sql)"
+```
 
 ## 📁 Project Structure
 ```
@@ -133,7 +157,31 @@ Troubleshooting Metabase connection:
 │   ├── billing.csv
 │   ├── support_tickets.csv
 │   └── telecom_schema_and_views.sql
+├── queries/               # SQL query files
+│   ├── cri.sql            # Customer Risk Indicators
+│   ├── cric.sql           # Customer Risk Indicators Count
+│   ├── mau.sql            # Monthly Active Users
+│   ├── mrt.sql            # Monthly Revenue Trend
+│   ├── ncpy.sql           # New Customers Per Year
+│   ├── soc.sql            # Segment of Customers
+│   ├── strt.sql           # Support Response Time
+│   ├── strtpt.sql         # Support Response Time by Plan Type
+│   └── upp.sql            # User Plan Performance
 ├── src/                   # Core business logic
+├── tests/                 # Test suite
+│   ├── unit/              # Unit tests
+│   │   ├── test_config.py
+│   │   ├── test_analytics.py
+│   │   ├── test_database.py
+│   │   └── test_exporters.py
+│   ├── integration/       # Integration tests
+│   │   ├── test_data_pipeline.py
+│   │   └── test_database_operations.py
+│   ├── config/            # Test configuration
+│   │   └── test_config.py
+│   └── utils/             # Test utilities
+│       └── test_data.py
+├── utils/                 # Setup and testing utilities
 │   ├── config.py          # Configuration settings
 │   ├── database.py        # Database operations
 │   ├── analytics.py       # Business analytics
@@ -170,6 +218,12 @@ Troubleshooting Metabase connection:
 - Check CSV file formats
 - Verify date formats are consistent
 - Ensure no duplicate primary keys
+
+### Testing Issues
+- Ensure all test dependencies are installed: `pip install -r requirements.txt`
+- Check that test database is properly configured in test configurations
+- Run tests with verbose output for detailed error information: `pytest -v`
+- Generate coverage report: `pytest --cov=src --cov-report=html`
 
 ## 🤝 Contributors
 - cktistak
