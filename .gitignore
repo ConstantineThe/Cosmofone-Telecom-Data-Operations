@@ -35,7 +35,6 @@ backups/
 exports/
 dashboard_exports/
 *.html
-*.pdf
 data/customers_clean.csv
 data/billing_clean.csv
 data/support_tickets_clean.csv

@@ -157,6 +157,9 @@ psql -d cosmofone_db -c "SELECT * FROM (queries/cri.sql)"
 │   ├── billing.csv
 │   ├── support_tickets.csv
 │   └── telecom_schema_and_views.sql
+├── dashboards/            # Metabase dashboard exports
+│   ├── Metabase - Customer Insights and Plan Performance-5.pdf
+│   └── Metabase - Executive Overview-7.pdf
 ├── queries/               # SQL query files
 │   ├── cri.sql            # Customer Risk Indicators
 │   ├── cric.sql           # Customer Risk Indicators Count
@@ -177,6 +180,10 @@ psql -d cosmofone_db -c "SELECT * FROM (queries/cri.sql)"
 │   ├── setup_environment.py
 │   ├── test_setup.py
 │   └── setup_database.sql
+├── views/                 # Database view exports (CSV)
+│   ├── churn_risk_indicators_*.csv
+│   ├── customer_summary_*.csv
+│   └── monthly_kpis_*.csv
 └── exports/               # Dashboard CSV exports
 ```
 
