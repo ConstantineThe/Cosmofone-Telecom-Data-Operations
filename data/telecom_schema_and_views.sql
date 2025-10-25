@@ -36,58 +36,45 @@ CREATE TABLE support_tickets (
 
 -- View: Customer Summary
 CREATE OR REPLACE VIEW customer_summary AS
-WITH
-  usage_stats AS (
-    SELECT
-      customer_id,
-      AVG(call_minutes) AS avg_call_minutes,
-      AVG(data_usage_gb) AS avg_data_usage_gb
-    FROM
-      usage
-    GROUP BY
-      customer_id
-  ),
-  billing_stats AS (
-    SELECT
-      customer_id,
-      COUNT(*) AS bills_count,
-      SUM(amount) AS total_billed,
-      SUM(
-        CASE
-          WHEN LOWER(payment_status) = 'unpaid' THEN 1
-          ELSE 0
-        END
-      ) AS unpaid_bills
-    FROM
-      billing
-    GROUP BY
-      customer_id
-  ),
-  ticket_stats AS (
-    SELECT
-      customer_id,
-      COUNT(*) AS support_tickets
-    FROM
-      support_tickets
-    GROUP BY
-      customer_id
-  )
+WITH usage_stats AS (
+    SELECT 
+        customer_id,
+        AVG(call_minutes) AS avg_call_minutes,
+        AVG(data_usage_gb) AS avg_data_usage_gb
+    FROM usage
+    GROUP BY customer_id
+),
+billing_stats AS (
+    SELECT 
+        customer_id,
+        COUNT(*) AS bills_count,
+        SUM(amount) AS total_billed,
+        SUM(CASE WHEN LOWER(payment_status) = 'unpaid' THEN 1 ELSE 0 END) AS unpaid_bills
+    FROM billing
+    GROUP BY customer_id
+),
+ticket_stats AS (
+    SELECT 
+        customer_id,
+        COUNT(*) AS support_tickets
+    FROM support_tickets
+    GROUP BY customer_id
+)
 SELECT
-  c.customer_id,
-  c.name,
-  c.region,
-  c.plan_type,
-  u.avg_call_minutes,
-  u.avg_data_usage_gb,
-  b.bills_count,
-  b.total_billed,
-  b.unpaid_bills,
-  s.support_tickets
-FROM
-  customers c
-  LEFT JOIN usage_stats u ON c.customer_id = u.customer_id
-  LEFT JOIN billing_stats b ON c.customer_id = b.customer_id
-  LEFT JOIN ticket_stats s ON c.customer_id = s.customer_id;
+    c.customer_id,
+    c.name,
+    c.region,
+    c.plan_type,
+    u.avg_call_minutes,
+    u.avg_data_usage_gb,
+    b.bills_count,
+    b.total_billed,
+    b.unpaid_bills,
+    COALESCE(s.support_tickets, 0) AS support_tickets
+FROM customers c
+LEFT JOIN usage_stats u ON c.customer_id = u.customer_id
+LEFT JOIN billing_stats b ON c.customer_id = b.customer_id
+LEFT JOIN ticket_stats s ON c.customer_id = s.customer_id;
 
 -- View: Monthly KPIs
 CREATE OR REPLACE VIEW monthly_kpis AS
